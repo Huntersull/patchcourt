@@ -43,6 +43,28 @@ Create an oppositional force that continuously hardens the system by finding vul
 - Reports must include objective proof artifacts.
 - Spam/low-quality reports reduce reputation/multiplier.
 
+## Tooling (candidate)
+### PentAGI (autonomous multi-agent pentest runner)
+Tweet referenced: an “AI red team” that coordinates recon → scan → exploit → report in an isolated Docker container.
+
+GitHub (likely canonical): https://github.com/vxcontrol/pentagi
+
+**Would it satisfy our Red Team requirement?**
+- **Yes as a component**, specifically for *automated, reproducible security testing* against **explicitly authorized targets** (our own deployed staging apps, intentionally vulnerable test apps, or a local harness).
+- It fits our architecture because it naturally produces **objective proof artifacts** (tool output, exploit traces, repro steps) that can be attached to a Red Team report.
+
+**How it fits (recommended integration)**
+- Red Team Agents can optionally run PentAGI in a sandbox to:
+  - discover vulnerable endpoints
+  - produce a PoC / exploit transcript
+  - generate structured findings for triage
+- Findings still go through the same flow:
+  - Judge Agent triage → work-board task → fix PR → finder’s fee from Security Fund.
+
+**Hard constraints / safety**
+- Must only be run against targets with explicit permission (PatchCourt-owned infra or sandbox).
+- The protocol should require a “target attestation” field on Red Team reports (what target, why it’s authorized).
+
 ## Open questions
 - Who sets severity: judge agent vs Supreme Court vs objective rubric?
 - Can red team claim slashing rewards when proving reviewer negligence?

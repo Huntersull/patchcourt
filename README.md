@@ -125,6 +125,8 @@ Details: [`docs/20 - Incentives and Tokenomics.md`](docs/20%20-%20Incentives%20a
 ### Red Team program
 Severity-weighted finder’s fees paid from the Security Fund.
 
+Includes candidate tooling notes (e.g., PentAGI) for automated, reproducible pentest-style findings against authorized targets.
+
 Details: [`docs/70 - Red Team Program (Draft).md`](docs/70%20-%20Red%20Team%20Program%20%28Draft%29.md)
 
 ### Court Agents (Judge Agents)
